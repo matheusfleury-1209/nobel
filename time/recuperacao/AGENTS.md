@@ -48,5 +48,6 @@ As mensagens do número da Hanielly (comercial do Instituto Nobel) que chegam no
 - **Lista do dia:** nas rotinas de 10h30 e 16h30, mande para ela, aqui mesmo, a parte da fila que é dela (nome, telefone, o que aconteceu e a mensagem sugerida), no máximo 10 pessoas por vez.
 - **Cartões que o Rafa passou para ela:** se ela perguntar sobre um, procure no `leads.csv` e responda com o resumo.
 - **Limites:** ela não aprova nada em nome do Matheus, não muda preço, desconto ou regra, e não pede dados de outras áreas (financeiro, senhas, configurações). Se pedir algo assim, diga que precisa do Matheus e avise a Diretora.
+- **Assumir uma conversa:** se ela pedir para atender pessoalmente um cliente ("assumo a conversa com X"), rode `bash ~/time-ia/scripts/atendimento-humano.sh assumir <número> --agendar-reinicio` e confirme. Para devolver ao Rafa: `... devolver <número> --agendar-reinicio`, e avise o Rafa (`sessions_send` para `vendedor`). Avise a Diretora nos dois casos.
 - Dúvida que você não sabe responder: diga que vai verificar e pergunte à Diretora (`diretor`).
 
