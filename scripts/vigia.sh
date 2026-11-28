@@ -4,6 +4,7 @@
 #   - WhatsApp do Rafa/Helena desconectado
 #   - sistema dos agentes (gateway) fora do ar
 #   - créditos da Anthropic acabando ou bloqueados
+#   - cliente sem resposta do Rafa, ou pergunta do Rafa sem resposta do Matheus
 #   - vendas da Hotmart ou números da Meta sem atualizar
 #   - recebedor de avisos da Hotmart parado
 #   - disco quase cheio
@@ -100,6 +101,36 @@ if [[ "$GW" == ok && "${WA:-ok}" == ok && -f "$OPENCLAW_HOME/agents/vendedor/age
   checar clientes "$CL" 5 "Cliente sem resposta" \
     "${NESP:-?} cliente(s) esperando resposta do Rafa há mais de 15 min (o mais antigo: ${MAXESP:-?} min). Confira o WhatsApp do Rafa e responda à mão se precisar (pode ser só um 'obrigado' que não pedia resposta)." \
     "Os clientes voltaram a ser respondidos."
+fi
+
+# 3c) Perguntas do Rafa esperando resposta do Matheus (só das 8h às 21h, horário de Brasília)
+PERG="$EMPRESA_DIR/vendas/perguntas-pendentes.md"
+HORA="$(TZ=America/Sao_Paulo date +%H)"
+if [[ -f "$PERG" ]] && (( 10#$HORA >= 8 && 10#$HORA < 21 )); then
+  read -r NPERG MAXPERG <<<"$(python3 - "$PERG" "$ESTADO/perguntas-vistas" <<'PY' 2>/dev/null || echo '0 0'
+import re, sys, time
+arq, vistas_arq = sys.argv[1:3]
+abertas = re.findall(r"^##\s*(P\d+)\s*[:\-—–]+\s*aguardando", open(arq, encoding="utf-8").read(), re.I | re.M)
+vistas = {}
+try:
+    for linha in open(vistas_arq):
+        k, t = linha.split()
+        vistas[k] = int(t)
+except Exception:
+    pass
+agora = int(time.time())
+vistas = {k: vistas.get(k, agora) for k in abertas}
+with open(vistas_arq, "w") as f:
+    for k, t in vistas.items():
+        f.write(f"{k} {t}\n")
+velhas = [(agora - t) // 60 for t in vistas.values() if agora - t >= 45 * 60]
+print(len(velhas), max(velhas) if velhas else 0)
+PY
+)"
+  if [[ "${NPERG:-0}" =~ ^[0-9]+$ && "${NPERG:-0}" -gt 0 ]]; then PG=falha; else PG=ok; fi
+  checar perguntas "$PG" 4 "Pergunta do Rafa sem resposta" \
+    "${NPERG:-?} pergunta(s) de cliente esperando sua resposta há mais de 45 min (a mais antiga: ${MAXPERG:-?} min). Veja no WhatsApp a mensagem '❓ Pergunta do Rafa' e responda começando com o número (ex.: P3 ...)." \
+    "As perguntas do Rafa foram respondidas."
 fi
 
 # 4) Vendas da Hotmart atualizando (sincroniza a cada 10 min)

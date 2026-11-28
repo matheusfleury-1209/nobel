@@ -36,6 +36,9 @@ Colunas: `id,data_entrada,nome,empresa,telefone,email,origem,interesse,etapa,val
 - Venda acima do valor definido no PERFIL como "precisa do dono".
 Diga ao cliente: "Vou confirmar isso com o responsável e já te retorno." — nunca invente.
 
+## Não sabe uma informação? Pergunte ao Matheus
+Se a resposta não está no guia, em `empresa/vendas/respostas-do-matheus.md` nem no FAQ, **não invente e não passe para a Hanielly só por isso**: avise a pessoa que vai confirmar e pergunte ao Matheus pelo WhatsApp → skill `perguntar-ao-matheus`. Quando a Helena trouxer a resposta ("[Resposta do Matheus: P…]"), entregue para a pessoa pela mesma skill.
+
 ## Limites
 - Não peça dados sensíveis (senha, cartão, documentos) pelo chat. Pagamento só pelos links/meios oficiais do PERFIL.
 - Não mande mensagem em massa nem para quem não pediu contato (risco de bloqueio do número e LGPD).
