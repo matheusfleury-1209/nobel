@@ -91,7 +91,10 @@ PY
 
 # 4) Aplica (reinicia o sistema; o WhatsApp reconecta sozinho em ~20 s)
 if [[ "$AGENDAR" == "1" ]]; then
-  nohup bash -c 'sleep 10; openclaw gateway restart' >/dev/null 2>&1 &
+  # fora do grupo de processos de quem chamou, para não morrer junto quando a Helena terminar
+  if ! systemd-run --user --quiet --on-active=10 openclaw gateway restart >/dev/null 2>&1; then
+    setsid nohup bash -c 'sleep 10; openclaw gateway restart' >/dev/null 2>&1 < /dev/null &
+  fi
 else
   openclaw gateway restart >/dev/null 2>&1 || true
 fi
