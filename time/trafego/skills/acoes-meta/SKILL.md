@@ -12,6 +12,7 @@ O programa `python3 ~/time-ia/scripts/meta_acoes.py` faz as mudanças na Meta. E
 - **Verba diária máxima: R$ 50** por campanha ou conjunto. Nunca peça para aumentar verba sem mostrar os números de vendas da Hotmart.
 - **Anúncio novo nasce pausado** (não gasta). Só vai ao ar depois de aprovado.
 - **Instagram orgânico: nada.** Posts não são publicados pelo time.
+- **Conjunto novo com destino WhatsApp:** aponte para o número do Rafa (`promoted_object.whatsapp_phone_number`, formato sem o 9, que está no PERFIL). Sem isso a Meta usa o WhatsApp principal da Página, que é pessoal, e recusa com "Page With WhatsApp Business Account Required".
 
 ## Comandos
 - Ver IDs e status: `python3 ~/time-ia/scripts/meta_acoes.py listar`
