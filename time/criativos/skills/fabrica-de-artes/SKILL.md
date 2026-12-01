@@ -20,13 +20,13 @@ As artes saem dos modelos da marca (cores e logo do Instituto Nobel, fonte Inter
   "modelo": "oferta",
   "curso": "asb",
   "formatos": ["feed", "story"],
-  "selo": "Black Nobel",
+  "selo": "Curso de ASB",
   "titulo": "Curso de Auxiliar em Saúde Bucal",
   "subtitulo": "Aulas online no seu horário + estágio de 60h numa clínica perto de você",
   "itens": ["43 aulas gravadas", "Certificado de 300h", "Acesso vitalício"],
-  "preco_rotulo": "Na Black, até 30/11 às 23h59",
-  "preco": "12x R$ 31,14",
-  "preco_obs": "ou R$ 373,60 à vista · 7 dias de garantia",
+  "preco_rotulo": "Matrículas abertas",
+  "preco": "12x R$ 38,92",
+  "preco_obs": "ou R$ 467 à vista · 7 dias de garantia",
   "cta": "Chame no WhatsApp",
   "rodape": "Instituto Nobel · escola com sede em Jaraguá-GO"
 }
