@@ -1,0 +1,22 @@
+{
+  "modelo": "beneficios",
+  "curso": "asb",
+  "formatos": [
+    "feed",
+    "story"
+  ],
+  "selo": "Curso de ASB",
+  "titulo": "Uma profissão nova por pouco mais de R$ 1 por dia",
+  "subtitulo": "Auxiliar em Saúde Bucal, no seu ritmo",
+  "itens": [
+    "43 aulas online, no celular",
+    "Estágio de 60h numa clínica perto de você",
+    "Guia e documentação do estágio",
+    "Certificado de 300h do Instituto Nobel"
+  ],
+  "preco_rotulo": "Matrículas abertas",
+  "preco": "12x R$ 38,92",
+  "preco_obs": "ou R$ 467 à vista",
+  "cta": "Tire suas dúvidas no WhatsApp",
+  "rodape": "7 dias de garantia pela Hotmart · escola com sede em Jaraguá-GO"
+}
