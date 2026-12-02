@@ -25,8 +25,8 @@ As artes saem dos modelos da marca (cores e logo do Instituto Nobel, fonte Inter
   "subtitulo": "Aulas online no seu horário + estágio de 60h numa clínica perto de você",
   "itens": ["43 aulas gravadas", "Certificado de 300h", "Acesso vitalício"],
   "preco_rotulo": "Matrículas abertas",
-  "preco": "12x R$ 38,92",
-  "preco_obs": "ou R$ 467 à vista · 7 dias de garantia",
+  "preco": "12x R$ 33,09",
+  "preco_obs": "sem juros · ou R$ 397 no Pix",
   "cta": "Chame no WhatsApp",
   "rodape": "Instituto Nobel · escola com sede em Jaraguá-GO"
 }
