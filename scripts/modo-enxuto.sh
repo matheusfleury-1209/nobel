@@ -27,7 +27,7 @@ MANTER=(
 HAIKU="anthropic/claude-haiku-5-5"
 AGENTES_HAIKU=(financeiro trafego social criativos vendedor atendimento prospector administrativo inteligencia revisor otimizador programador recuperacao sucesso parcerias)
 
-lista_rotinas() {  # imprime "id<TAB>nome<TAB>ligada(1/0)" das rotinas do time
+lista_rotinas() {  # imprime "id<TAB>nome<TAB>ligada(1/0)" de todas as rotinas
   openclaw automations list --all --json 2>/dev/null | python3 -c '
 import json, sys
 try:
@@ -38,7 +38,7 @@ vistos = set()
 def andar(x):
     if isinstance(x, dict):
         nome, jid = x.get("name"), x.get("id") or x.get("jobId")
-        if isinstance(nome, str) and nome.startswith("[time]") and jid and jid not in vistos:
+        if isinstance(nome, str) and jid and jid not in vistos:
             vistos.add(jid)
             ligada = x.get("enabled")
             if ligada is None and isinstance(x.get("state"), dict):
@@ -65,20 +65,43 @@ if [[ "${1:-}" == "--desfazer" ]]; then
 fi
 
 echo "== 1/4 Desligando o que roda sozinho sem ninguém pedir =="
-openclaw config set agents.defaults.heartbeat '{"every":"0m"}' --strict-json >/dev/null \
-  && ok "heartbeat desligado (a Helena não é mais acordada a cada 30 min)" \
-  || aviso "não consegui desligar o heartbeat"
+LISTA="$(lista_rotinas)"
+# Versões novas do OpenClaw: o heartbeat virou a rotina "Proactive check" (a cada 30 min na conversa da Helena)
+HB=0
+while IFS=$'\t' read -r jid nome ligada; do
+  [[ -z "$jid" ]] && continue
+  if grep -qiE 'proactive check|heartbeat|verifica[çc][ãa]o proativa' <<<"$nome"; then
+    HB=1
+    if [[ "$ligada" == 1 ]]; then
+      if openclaw automations disable "$jid" >/dev/null 2>&1; then
+        printf '%s\t%s\n' "$jid" "$nome" >> "$ESTADO"; ok "heartbeat desligado: $nome (a Helena não é mais acordada a cada 30 min)"
+      else
+        aviso "não consegui desligar: $nome"
+      fi
+    else
+      ok "heartbeat já estava desligado: $nome"
+    fi
+  fi
+done <<<"$LISTA"
+if [[ "$HB" == 0 ]]; then
+  # Versões antigas: heartbeat ficava na configuração
+  if openclaw config set agents.defaults.heartbeat '{"every":"0m"}' --strict-json >/dev/null 2>&1; then
+    ok "heartbeat desligado (a Helena não é mais acordada a cada 30 min)"
+  else
+    ok "nenhum heartbeat ativo encontrado"
+  fi
+fi
 openclaw config set plugins.entries.memory-core.config.dreaming.enabled false >/dev/null \
   && ok "dreaming desligado (sem faxina de memória de madrugada)" \
   || aviso "não consegui desligar o dreaming (pode não existir nesta versão)"
 
 echo; echo "== 2/4 Rotinas do time =="
-LISTA="$(lista_rotinas)"
 if [[ -z "$LISTA" ]]; then
   aviso "Não consegui ler as rotinas. Veja com: openclaw automations list --all"
 else
   : > "$ESTADO.novo"
   while IFS=$'\t' read -r jid nome ligada; do
+    [[ "$nome" == "[time]"* ]] || continue
     manter=0
     for m in "${MANTER[@]}"; do [[ "$nome" == "$m" ]] && manter=1; done
     if [[ "$manter" == 1 ]]; then
@@ -92,6 +115,12 @@ else
     fi
   done <<<"$LISTA"
   cat "$ESTADO.novo" >> "$ESTADO" 2>/dev/null; rm -f "$ESTADO.novo"
+fi
+
+OUTRAS="$(awk -F'\t' '$3==1 && $2 !~ /^\[time\]/ && tolower($2) !~ /proactive check|heartbeat/ {print "   • " $2}' <<<"$LISTA")"
+if [[ -n "$OUTRAS" ]]; then
+  echo "   Outras rotinas ligadas (não mexi; me mande esta lista se quiser revisar):"
+  echo "$OUTRAS"
 fi
 
 echo; echo "== 3/4 Modelos =="
