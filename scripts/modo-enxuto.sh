@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Modo enxuto (decisão do Matheus, 02/12/2026): cortar o máximo de gasto de IA sem parar o que vende.
 # Fica funcionando:
-#   - Rafa (vendedor) atendendo no WhatsApp, no Haiku
+#   - Rafa (vendedor) atendendo no WhatsApp, no Haiku, com os lembretes de follow-up (9h e 15h, seg-sex)
 #   - Helena (diretor) respondendo quando você chama + o briefing da manhã (8h05)
 #   - Bia (recuperacao) com a fila de recuperação de checkout
 #   - Tudo que roda sem IA: Hotmart, Meta, vigia/alarme, recebedor de avisos, backup, registro de conversas
@@ -23,6 +23,7 @@ aviso() { printf '\033[1;33m⚠ %s\033[0m\n' "$*"; }
 MANTER=(
   "[time] Briefing e aprovações"
   "[time] Fila de recuperação"
+  "[time] Follow-ups"
 )
 HAIKU="anthropic/claude-haiku-5-5"
 AGENTES_HAIKU=(financeiro trafego social criativos vendedor atendimento prospector administrativo inteligencia revisor otimizador programador recuperacao sucesso parcerias)
@@ -105,7 +106,11 @@ else
     manter=0
     for m in "${MANTER[@]}"; do [[ "$nome" == "$m" ]] && manter=1; done
     if [[ "$manter" == 1 ]]; then
-      ok "mantida: $nome"
+      if [[ "$ligada" == 0 ]]; then
+        openclaw automations enable "$jid" >/dev/null 2>&1 && ok "religada: $nome" || aviso "não consegui religar: $nome"
+      else
+        ok "mantida: $nome"
+      fi
     elif [[ "$ligada" == 1 ]]; then
       if openclaw automations disable "$jid" >/dev/null 2>&1; then
         printf '%s\t%s\n' "$jid" "$nome" >> "$ESTADO.novo"; ok "desligada: $nome"

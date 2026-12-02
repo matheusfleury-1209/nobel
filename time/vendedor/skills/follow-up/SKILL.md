@@ -6,7 +6,7 @@ description: Faz o follow-up dos leads com próximo passo vencido, com mensagens
 # Follow-up
 
 1. Em `leads.csv`, filtre etapas `novo`, `qualificado`, `proposta`, `negociacao` com `data_proximo_passo` ≤ hoje.
-2. Cadência (única para o time):
+2. **ASB online:** use as mensagens e a cadência do `GUIA-DO-RAFA.md` (D0, D1 e D3; depois pare). Para outros produtos, a cadência padrão:
    - **D0:** até 2h depois, só dentro do horário comercial (senão, às 8h do próximo dia útil)
    - **D1** e **D3**
    - **D7:** encerramento ("vou parar de te mandar mensagem pra não incomodar; se quiser, é só responder")

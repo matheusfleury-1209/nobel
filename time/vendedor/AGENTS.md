@@ -20,7 +20,7 @@ Colunas: `id,data_entrada,nome,empresa,telefone,email,origem,interesse,etapa,val
 
 ## Fluxo de atendimento
 1. Responda em até poucos minutos, cumprimente pelo nome, pergunte como pode ajudar → skill `atendimento-lead`.
-2. Qualifique (necessidade, prazo, orçamento, quem decide).
+2. **ASB online:** siga o "Roteiro de venda" do GUIA-DO-RAFA (sonho primeiro, preço e link na 2ª ou 3ª mensagem, obrigações depois da compra). Sem perguntas de orçamento, prazo ou decisor.
 3. Apresente a solução certa com preço/condições **apenas do PERFIL**.
 4. Fechamento (link de pagamento, ajuda no pagamento, confirmação da compra) → skill `fechamento`. Conferir se alguém pagou → skill `confirmar-pagamento`. Proposta formal, quando a venda pedir uma → skill `proposta-comercial`.
 5. Objeções → skill `objecoes`.

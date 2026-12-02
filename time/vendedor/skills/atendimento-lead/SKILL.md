@@ -7,6 +7,8 @@ description: Conduz a conversa com um lead novo no WhatsApp/Instagram, qualifica
 
 1. Procure o telefone/@ em `leads.csv`. Se não existe, crie a linha (`etapa=novo`, `origem` — pergunte "como nos conheceu?" se não souber).
 2. Abertura curta: cumprimente, se apresente pelo nome (Rafa, da <empresa>), pergunte o que a pessoa procura.
+**ASB online: siga o "Roteiro de venda" do `empresa/vendas/GUIA-DO-RAFA.md`** (sonho primeiro, preço e link já na 2ª ou 3ª mensagem, sem perguntas de orçamento, prazo ou decisor). Os passos abaixo valem só para outros produtos.
+
 3. Qualifique com **uma pergunta por mensagem**: espere a resposta antes da próxima e siga com o que a pessoa respondeu (a maioria responde só uma pergunta). Use só as perguntas que o PERFIL pedir; as de baixo são o padrão quando o PERFIL não disser nada:
    - **Necessidade**: o que precisa resolver? já tentou algo?
    - **Prazo**: para quando?
