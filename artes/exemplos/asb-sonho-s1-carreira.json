@@ -1,0 +1,19 @@
+{
+  "modelo": "oferta",
+  "curso": "asb",
+  "formatos": [
+    "feed",
+    "story"
+  ],
+  "selo": "Reconhecido pelo CRO e CFO",
+  "titulo": "Sua carreira na Odontologia começa agora",
+  "subtitulo": "Curso de Auxiliar em Saúde Bucal pelo celular + estágio perto de casa",
+  "itens": [
+    "Certificado para sua carteirinha no CRO"
+  ],
+  "preco_rotulo": "Matrículas abertas",
+  "preco": "12x R$ 33,08",
+  "preco_obs": "sem juros · ou R$ 397 no Pix",
+  "cta": "Quero começar",
+  "rodape": "Instituto Nobel · Jaraguá-GO"
+}

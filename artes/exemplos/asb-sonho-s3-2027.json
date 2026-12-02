@@ -1,0 +1,22 @@
+{
+  "modelo": "beneficios",
+  "curso": "asb",
+  "formatos": [
+    "feed",
+    "story"
+  ],
+  "selo": "Ano novo, profissão nova",
+  "titulo": "2027 pode ser o ano da sua nova profissão",
+  "subtitulo": "Auxiliar em Saúde Bucal",
+  "itens": [
+    "Curso reconhecido pelo CRO e CFO",
+    "Aulas online, no seu horário",
+    "Estágio numa clínica perto de você",
+    "Certificado para tirar sua carteirinha de ASB"
+  ],
+  "preco_rotulo": "Matrículas abertas",
+  "preco": "12x R$ 33,08",
+  "preco_obs": "sem juros · ou R$ 397 no Pix",
+  "cta": "Quero começar",
+  "rodape": "Instituto Nobel · escola com sede em Jaraguá-GO"
+}
