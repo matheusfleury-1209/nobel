@@ -25,8 +25,9 @@ const PROIBIDO = [
   [/garant\w*\s+(a\s+|sua\s+)?vaga\s+de\s+est[áa]gio/i, "prometer vaga de estágio"],
   [/garant\w*\s+(o\s+|seu\s+)?emprego/i, "prometer emprego"],
   [/reconhecid\w*\s+pelo\s+mec/i, "\"reconhecido pelo MEC\""],
-  [/cro\s+reconhecid|credenciad\w*\s+(no|pelo|junto\s+ao)\s+(cro|cfo)/i, "\"reconhecido/credenciado no CRO/CFO\""],
-  [/com\s+registro\s+(no\s+)?cro|registro\s+garantido/i, "prometer registro no CRO"],
+  // "Reconhecido pelo CRO e CFO" é permitido no ASB (decisão do Matheus em 02/12/2026; ele tem a documentação).
+  // Continua proibido prometer que a inscrição/carteirinha sai garantida: quem concede é o CRO, pessoa a pessoa.
+  [/registro\s+garantido|carteirinha\s+garantida|inscri[çc][ãa]o\s+garantida/i, "prometer registro/carteirinha garantidos"],
   [/certificado\s+em\s+\d+\s+(dias|semanas|meses)/i, "prazo para o certificado"],
   [/[úu]ltimas\s+vagas/i, "\"últimas vagas\" (escassez falsa)"],
 ];

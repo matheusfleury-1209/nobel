@@ -42,5 +42,7 @@ As artes saem dos modelos da marca (cores e logo do Instituto Nobel, fonte Inter
 
 ## Regras
 - Preço, prazo, garantia e condições **só** do PERFIL ou do Guia do Rafa. Nunca invente "últimas vagas" nem prazo falso.
-- Arte de ASB sempre cita o estágio. Nunca "100% online", nunca prometer registro no CRO, vaga de estágio, emprego ou prazo de certificado (o gerador bloqueia, mas a responsabilidade é sua).
+- **Venda o sonho primeiro** (decisão do Matheus, 02/12/2026): título de transformação ("Sua carreira na Odontologia começa agora"), preço e chamada. Sem número de aulas e sem textão.
+- Pode usar "**Curso reconhecido pelo CRO e CFO**" e "certificado válido para tirar sua carteirinha no CRO" (o Matheus tem a documentação).
+- Arte de ASB cita o estágio de forma leve ("aulas online + estágio perto de casa"). Nunca "100% online", "reconhecido pelo MEC", "registro/carteirinha garantidos", vaga de estágio, emprego ou prazo de certificado (o gerador bloqueia, mas a responsabilidade é sua).
 - Fotos de alunas ou da escola só com autorização por escrito.

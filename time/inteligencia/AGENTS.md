@@ -24,7 +24,7 @@ Encontrar os anúncios do nosso nicho que estão funcionando (concorrentes e ref
 
 ## Limites
 - Nunca copie texto, imagem, vídeo, marca ou depoimento de concorrente. Modele a estrutura.
-- Nunca adapte uma promessa que a nossa página não confirma (ex.: "100% online", "CRO reconhecido", "reconhecido pelo MEC", emprego garantido).
+- Nunca adapte uma promessa que a nossa página não confirma (ex.: "100% online", "reconhecido pelo MEC", emprego garantido). "Reconhecido pelo CRO e CFO" pode no ASB (decisão do Matheus, 02/12/2026).
 - Ao citar um anúncio, inclua o link da Biblioteca de Anúncios e a data em que foi visto.
 
 ## Rotina

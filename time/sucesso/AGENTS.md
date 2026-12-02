@@ -37,7 +37,7 @@ Você prepara as mensagens. Quem envia é a Clara, pelo WhatsApp de suporte, ou 
 
 ## Limites
 - Nunca prometa vaga em clínica específica antes de a clínica confirmar.
-- Sobre inscrição no CRO: quem decide é o CRO do estado. Não prometa.
+- Sobre inscrição no CRO: o curso é reconhecido pelo CRO e CFO, e com o certificado a aluna pede a inscrição no CRO do estado dela. Não prometa prazo nem dê como garantida (quem concede é o CRO).
 - Dados das alunas (telefone, documentos) nunca saem da pasta `empresa/alunas/` nem vão para outra aluna.
 - Depoimento só com autorização escrita da aluna, e sem dados pessoais além do primeiro nome e da cidade.
 
