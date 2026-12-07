@@ -118,6 +118,9 @@ a{color:inherit}
 .mapa{border-radius:18px;overflow:hidden;border:1px solid var(--borda);min-height:300px;background:#e9f4f7}
 .mapa iframe{width:100%;height:100%;min-height:300px;border:0}
 .galeria{display:none;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:22px}
+.video-escola{max-width:340px;margin:28px auto 0;text-align:center}
+.video-escola video{width:100%;border-radius:20px;box-shadow:var(--sombra);background:#0D363A;aspect-ratio:9/16}
+.video-escola p{font-weight:700;color:var(--suave);margin-top:10px}
 .galeria.tem{display:grid}
 .galeria img{border-radius:14px;aspect-ratio:4/3;object-fit:cover;width:100%}
 .info p{margin-bottom:10px}
@@ -178,7 +181,7 @@ footer a{color:#cfeaf2}
   .grid.g4{grid-template-columns:repeat(4,1fr)}
   .passos{grid-template-columns:repeat(2,1fr)}
   .escola{grid-template-columns:1fr 1.1fr}
-  .galeria{grid-template-columns:repeat(3,1fr)}
+  .galeria{grid-template-columns:repeat(4,1fr)}
 }
 @media(min-width:980px){
   .hero-grid{grid-template-columns:1.1fr .9fr;padding:30px 0 80px}
@@ -308,6 +311,12 @@ footer a{color:#cfeaf2}
       <h2>Uma escola de verdade</h2>
       <p class="lead">O Instituto Nobel tem sede própria em Jaraguá-GO. Você estuda online, com o respaldo de uma escola que existe e está pertinho de você.</p>
     </div>
+    <div class="video-escola">
+      <video controls playsinline preload="none" poster="assets/escola/video-capa.jpg"><source src="assets/escola/video-escola.mp4" type="video/mp4"></video>
+      <p>▶ Conheça a nossa escola em Jaraguá-GO</p>
+    </div>
+    <!-- Fotos da escola em assets/escola/ (lista FOTOS no script). A galeria só aparece quando tem foto. -->
+    <div class="galeria" id="galeria"></div>
     <div class="escola">
       <div class="info card">
         <p><b>📍 Endereço:</b> Av. Presidente Kennedy, 112, Centro, Jaraguá-GO</p>
@@ -318,8 +327,7 @@ footer a{color:#cfeaf2}
       </div>
       <div class="mapa"><iframe title="Mapa do Instituto Nobel em Jaraguá-GO" loading="lazy" src="https://www.google.com/maps?q=Av.+Presidente+Kennedy,+112,+Centro,+Jaragu%C3%A1+-+GO&output=embed"></iframe></div>
     </div>
-    <!-- Fotos da escola: coloque as imagens em assets/escola/ e liste aqui. A galeria só aparece quando tem foto. -->
-    <div class="galeria" id="galeria"></div>
+
   </div>
 </section>
 
@@ -409,7 +417,7 @@ footer a{color:#cfeaf2}
   var WHATS = '556282889408'; // WhatsApp do Rafa (atendimento 24h)
   var WHATS_MSG = 'Oi! Vim pela página e quero saber mais sobre o curso de ASB 😊';
   var PIXEL = '1231378511760297';
-  var FOTOS = []; // ex.: ['assets/escola/1.jpg','assets/escola/2.jpg']
+  var FOTOS = ['assets/escola/recepcao.jpg','assets/escola/fachada.jpg','assets/escola/sala-de-aula.jpg','assets/escola/laboratorio.jpg'];
 
   // Leva a origem do anúncio (utm) para a Hotmart, no campo sck
   var q = new URLSearchParams(location.search), sck = [];
