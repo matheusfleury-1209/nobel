@@ -59,7 +59,9 @@ else
   echo "⚠️  privado/GUIA-DO-RAFA.md não encontrado: o guia do Rafa ficou na versão anterior"
 fi
 
-if command -v openclaw >/dev/null 2>&1; then
+if [[ -f "$HOME/.config/nobel/time-pausado" ]]; then
+  echo "⏸  Time pausado: instruções atualizadas, mas não religuei os agentes (para religar: bash scripts/pausar-time.sh --religar)"
+elif command -v openclaw >/dev/null 2>&1; then
   export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
   openclaw gateway restart >/dev/null 2>&1 || echo "⚠️  Reinicie o gateway: openclaw gateway restart"
 fi

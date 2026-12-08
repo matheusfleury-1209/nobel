@@ -58,11 +58,18 @@ idade_min() {  # minutos desde a última modificação do arquivo (vazio se não
   echo $(( ( $(date +%s) - $(stat -c %Y "$1") ) / 60 ))
 }
 
+# Time pausado de propósito (scripts/pausar-time.sh): não avisa de agentes, WhatsApp, créditos nem clientes
+PAUSADO=0; [[ -f "$SEG_DIR/time-pausado" ]] && PAUSADO=1
+
 # 1) Gateway dos agentes
-if curl -s -m 10 -o /dev/null http://127.0.0.1:18789; then GW=ok; else GW=falha; fi
-checar gateway "$GW" 5 "Agentes fora do ar" \
-  "O sistema dos agentes (gateway) não responde na VPS. Ninguém está atendendo. Rode na VPS: openclaw gateway restart" \
-  "O sistema dos agentes voltou a responder."
+if [[ "$PAUSADO" == 1 ]]; then
+  GW=pausado
+else
+  if curl -s -m 10 -o /dev/null http://127.0.0.1:18789; then GW=ok; else GW=falha; fi
+  checar gateway "$GW" 5 "Agentes fora do ar" \
+    "O sistema dos agentes (gateway) não responde na VPS. Ninguém está atendendo. Rode na VPS: openclaw gateway restart" \
+    "O sistema dos agentes voltou a responder."
+fi
 
 # 2) WhatsApp comercial (Rafa e Helena)
 if [[ "$GW" == ok ]] && command -v openclaw >/dev/null 2>&1; then
@@ -106,7 +113,7 @@ fi
 # 3c) Perguntas do Rafa esperando resposta do Matheus (só das 8h às 21h, horário de Brasília)
 PERG="$EMPRESA_DIR/vendas/perguntas-pendentes.md"
 HORA="$(TZ=America/Sao_Paulo date +%H)"
-if [[ -f "$PERG" ]] && (( 10#$HORA >= 8 && 10#$HORA < 21 )); then
+if [[ "$PAUSADO" == 0 && -f "$PERG" ]] && (( 10#$HORA >= 8 && 10#$HORA < 21 )); then
   read -r NPERG MAXPERG <<<"$(python3 - "$PERG" "$ESTADO/perguntas-vistas" <<'PY' 2>/dev/null || echo '0 0'
 import re, sys, time
 arq, vistas_arq = sys.argv[1:3]

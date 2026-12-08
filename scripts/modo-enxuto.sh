@@ -60,7 +60,7 @@ if [[ "${1:-}" == "--desfazer" ]]; then
   done < "$ESTADO"
   openclaw config unset agents.defaults.heartbeat >/dev/null 2>&1 || true
   openclaw config set plugins.entries.memory-core.config.dreaming.enabled true >/dev/null 2>&1 || true
-  openclaw gateway restart >/dev/null 2>&1 || true
+  [[ -f "$HOME/.config/nobel/time-pausado" ]] || openclaw gateway restart >/dev/null 2>&1 || true
   rm -f "$ESTADO"; ok "Modo enxuto desfeito (os modelos continuam como estão)."
   exit 0
 fi
@@ -136,7 +136,11 @@ openclaw config set agents.defaults.thinkingDefault low >/dev/null 2>&1 || true
 ok "todos no Haiku (o mais barato), menos a Helena; raciocínio no nível baixo"
 
 echo; echo "== 4/4 Aplicando =="
-openclaw gateway restart >/dev/null 2>&1 && ok "sistema reiniciado (o WhatsApp volta em ~30 s)" || aviso "reinicie: openclaw gateway restart"
+if [[ -f "$HOME/.config/nobel/time-pausado" ]]; then
+  ok "time pausado: não religuei os agentes (vale quando religar com scripts/pausar-time.sh --religar)"
+else
+  openclaw gateway restart >/dev/null 2>&1 && ok "sistema reiniciado (o WhatsApp volta em ~30 s)" || aviso "reinicie: openclaw gateway restart"
+fi
 
 cat <<'FIM'
 

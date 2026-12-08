@@ -2,6 +2,10 @@
 
 Situação: **tudo em RASCUNHO ou PAUSADO. Nada está gastando.** Só publica quando o Matheus disser "pode publicar".
 
+> **08/12/2026, decisão do Matheus:** "não subo mais campanhas" e o time foi pausado (`scripts/pausar-time.sh`).
+> Os rascunhos abaixo ficam guardados no Gerenciador de Anúncios, sem custo, caso ele queira retomar.
+> Ninguém publica nada sem um novo OK dele.
+
 ## 1. Campanha WhatsApp (já existia, pausada desde 06/12)
 `ASB | ONLINE | GO | WPP | 2026-12` (id 120255797738570712): orçamento R$ 30/dia, conjunto 120255797750160712.
 
